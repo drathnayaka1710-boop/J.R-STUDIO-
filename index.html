@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>J.R Studio | Digital Production, Films & Cartoons</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="container nav-wrap">
+      <a href="#home" class="brand brand-font">
+        <img src="jr-logo.jpg" alt="J.R Studio Logo" class="brand-logo" onerror="this.style.display='none'" />
+        J.R <span>STUDIO</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#showcase">Showcase</a>
+        <a href="#contact">Book / Brief</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+    </div>
+  </header>
+
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="badge"><i class="fa-solid fa-bolt"></i> Digital Production • Films • Cartoons</div>
+        <h1>Create Bold Worlds With <span>J.R Studio</span></h1>
+        <p>Photography, commercial videos, scripts & text, short films, and 2D/3D cartoons—crafted in one high-energy studio hub.</p>
+        <div class="hero-actions">
+          <a href="#showcase" class="btn btn-energy"><i class="fa-solid fa-play"></i> Explore Media</a>
+          <a href="#contact" class="btn btn-ghost">Start a Project</a>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="ring-wrap">
+          <div class="ring-inner">
+            <img src="jr-logo.jpg" alt="J.R Studio Emblem" onerror="this.outerHTML='<div style=\'font-family:Orbitron,sans-serif;font-size:2.2rem;font-weight:800;color:#ffbe3b\'>J.R</div>'" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="showcase" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Studio Media Hub</h2>
+        <p>Filter across Photos, Videos, Text/Scripts, Films, and Cartoons—click any card to preview.</p>
+      </div>
+
+      <div class="controls">
+        <div class="tabs" id="categoryTabs">
+          <button class="tab-btn active" data-cat="all">All</button>
+          <button class="tab-btn" data-cat="photos">Photos</button>
+          <button class="tab-btn" data-cat="videos">Videos</button>
+          <button class="tab-btn" data-cat="text">Text & Scripts</button>
+          <button class="tab-btn" data-cat="films">Films</button>
+          <button class="tab-btn" data-cat="cartoons">Cartoons</button>
+        </div>
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass" style="color:var(--blue)"></i>
+          <input type="text" id="searchInput" placeholder="Search titles, scripts, cartoons..." />
+        </div>
+      </div>
+
+      <div class="media-grid" id="mediaGrid"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="sec-head">
+        <h2>Project Brief & Booking</h2>
+        <p>Send your photo shoot, video edit, film, script, or cartoon request.</p>
+      </div>
+      <div class="contact-grid">
+        <div class="info-card">
+          <h3>J.R Studio Desk</h3>
+          <p style="color:var(--muted);margin-top:8px;">Ready for commercials, YouTube creators, indie films, and animated series.</p>
+          <div class="info-item"><i class="fa-solid fa-film"></i><div><strong>Departments</strong><br/>Photo, Video, Text/Copy, Films, Cartoons</div></div>
+          <div class="info-item"><i class="fa-solid fa-envelope"></i><div><strong>Email</strong><br/>hello@jrstudio.example.com</div></div>
+        </div>
+        <form class="brief-form" id="briefForm" novalidate>
+          <div class="form-row">
+            <div class="field">
+              <label for="clientName">Your Name *</label>
+              <input type="text" id="clientName" required placeholder="Nimal Silva" />
+            </div>
+            <div class="field">
+              <label for="clientEmail">Email *</label>
+              <input type="email" id="clientEmail" required placeholder="nimal@example.com" />
+            </div>
+          </div>
+          <div class="field">
+            <label for="serviceType">Service Type *</label>
+            <select id="serviceType" required>
+              <option value="">Choose category</option>
+              <option value="Photos">Photos</option>
+              <option value="Videos">Videos</option>
+              <option value="Text & Scripts">Text & Scripts</option>
+              <option value="Films">Films</option>
+              <option value="Cartoons">Cartoons</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="briefMsg">Project Details *</label>
+            <textarea id="briefMsg" rows="4" required placeholder="Duration, style, deadline, or references..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-energy" style="width:100%">Send Brief</button>
+          <p class="feedback" id="formFeedback" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container">&copy; 2026 J.R Studio — Digital Production, Films & Cartoons.</div>
+  </footer>
+
+  <div class="modal hidden" id="previewModal" role="dialog" aria-modal="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModal" aria-label="Close">&times;</button>
+      <h3 id="modalTitle">Title</h3>
+      <p id="modalDesc" style="color:var(--muted);font-size:0.9rem;margin-top:4px;"></p>
+      <div class="modal-stage" id="modalStage"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
