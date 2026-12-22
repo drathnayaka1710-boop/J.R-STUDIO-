@@ -1,4 +1,18 @@
-const mediaItems = [
+const myPhotoFiles = [
+  "photo1.jpg",
+  "photo2.png",
+  "studio-shot.webp"
+];
+
+const extraPhotoItems = myPhotoFiles.map((file, i) => ({
+  id: 100 + i,
+  cat: "photos",
+  tag: "Photos",
+  title: file.replace(/\.[^/.]+$/, "").replace(/[-_]/g, " "),
+  desc: "Uploaded to J.R Studio.",
+  thumb: file, //  images.jpg,bird.jpg,ppp.jpg`images/${file}`
+  type: "image"
+}));const mediaItems = [
   {
     id: 1, cat: "photos", tag: "Photos",
     title: "Neon Studio Portrait Series",
